@@ -43,9 +43,6 @@ Developed during my internship as a data analytics project for financial perform
 - Power BI uses DAX to present KPIs, trends, forecasts, and anomalies.
 - Flutter displays selected insights through the application interface.
 
-For the detailed methodology, see
-[Analysis Methodology](docs/analysis-methodology.md)
-
 ## Power BI dashboard preview
 
 ### Financial Overview
@@ -63,3 +60,10 @@ For the detailed methodology, see
 ## Tools
 
 Python · Power BI · DAX · SQL · PostgreSQL · Supabase · Flutter
+
+## Documentation
+
+- [Analysis Methodology](docs/analysis-methodology.md)
+- [Data Dictionary](docs/data-dictionary.md)
+- [Analytics Architecture](docs/architecture.md)
+- [Power BI Analysis](powerbi/README.md)
