@@ -35,6 +35,20 @@ Developed during my internship as a data analytics project for financial perform
 - Interactive dashboard reporting in Power BI
 - Application-based presentation using Flutter
 
+## Power BI dashboard preview
+
+### Financial Overview
+
+![Financial Overview](powerbi/screenshots/financial-overview.png)
+
+### Forecast and Planning
+
+![Forecast and Planning](powerbi/screenshots/forecast-planning.png)
+
+### Financial Anomalies
+
+![Financial Anomalies](powerbi/screenshots/financial-anomalies.png)
+
 ## Tools
 
 Python · Power BI · DAX · SQL · PostgreSQL · Supabase · Flutter
