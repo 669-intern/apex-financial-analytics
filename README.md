@@ -43,6 +43,12 @@ Developed during my internship as a data analytics project for financial perform
 - Power BI uses DAX to present KPIs, trends, forecasts, and anomalies.
 - Flutter displays selected insights through the application interface.
 
+## Featured analysis: Rising closing arrears
+
+Closing arrears rose by **RM57,194.24** from August to October 2026. I used Power BI to compare arrears and collection trends, identify October’s deviations from historical baselines, and recommend which records finance should reconcile before using the forecast for planning.
+
+[Read the Power BI case study](powerbi/insight-case-study.md)
+
 ## Power BI dashboard preview
 
 ### Financial Overview
