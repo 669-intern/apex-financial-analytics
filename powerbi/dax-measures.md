@@ -40,4 +40,60 @@ This report uses DAX measures to summarize and present property financial data. 
 - DAX summarizes and presents data in Power BI.
 - Flutter displays selected results through the application.
 
-The measure names and purposes above were checked against the report model. Add formula definitions only after copying the actual expressions from Power BI Desktop.
+## Selected DAX examples
+
+### Collection Rate
+
+Divides total collections by total billing in the current filter context. Power BI formats the result as a percentage. If billing is zero or negative, the card shows a blank.
+
+```dax
+Collection Rate =
+IF(
+    [Total Billing] > 0,
+    DIVIDE([Total Collection], [Total Billing]),
+    BLANK()
+)
+```
+
+### Closing Arrears
+
+Shows the balance for the latest month with a recorded value in the selected period. This avoids adding balances across months.
+
+```dax
+Closing Arrears =
+VAR LatestMonth =
+    LASTNONBLANK(
+        'powerbi dim_date'[month_start],
+        CALCULATE(
+            SUM('powerbi finance_actuals'[closing_arrears])
+        )
+    )
+RETURN
+    CALCULATE(
+        SUM('powerbi finance_actuals'[closing_arrears]),
+        LatestMonth
+    )
+```
+
+### Monthly Collection Gap
+
+Subtracts forecast collections from forecast billing for a single month. The measure returns a value only within the three months after the forecast cutoff and only when both forecasts are available.
+
+```dax
+FP Monthly Collection Gap =
+VAR Cutoff = [FP Cutoff Month]
+VAR AxisMonth = SELECTEDVALUE('powerbi dim_date'[month_start])
+VAR Billing = [FP Forecast Billing]
+VAR Collection = [FP Forecast Collection]
+RETURN
+    IF(
+        NOT ISBLANK(Cutoff) &&
+        NOT ISBLANK(AxisMonth) &&
+        AxisMonth > Cutoff &&
+        AxisMonth <= EDATE(Cutoff, 3) &&
+        NOT ISBLANK(Billing) &&
+        NOT ISBLANK(Collection),
+        Billing - Collection,
+        BLANK()
+    )
+```
